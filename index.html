@@ -258,6 +258,32 @@
   }
   .btn-reset:hover{color:var(--rose-deep);border-color:var(--rose)}
 
+  /* ── 카테고리별 링크 카드 ── */
+  .catcard{border:1px solid #F2E1D9;background:#FDF7F4;border-radius:14px;padding:13px 14px 12px;margin-top:11px}
+  .cathead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .catname{
+    font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--rose);
+    border-radius:7px;padding:3px 10px;
+  }
+  .chip{font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:2px 8px}
+  .chip.me{background:#EAF3ED;color:#4F7E60;border:1px solid #CBE0D4}
+  .catrow{display:grid;grid-template-columns:62px 1fr;gap:9px;padding:8px 0;border-top:1px dashed #EFDCD3}
+  .catrow:first-of-type{border-top:none;padding-top:2px}
+  .rowlabel{font-size:11px;font-weight:700;letter-spacing:.02em;padding-top:2px}
+  .rowlabel.ai{color:var(--rose-deep)}
+  .rowlabel.me{color:#4F7E60}
+  .rowbody{min-width:0}
+  .ainame{font-size:13px;font-weight:600;line-height:1.5;margin:0 0 3px;color:var(--ink)}
+  .aimeta{font-size:11.8px;color:var(--muted);margin:0 0 8px}
+  .aimeta b{color:var(--rose-deep);font-weight:700}
+  .pending{font-size:12px;color:var(--muted);font-style:normal}
+  .arow-btns{display:flex;gap:7px;flex-wrap:wrap}
+  .btn-xs{padding:7px 11px;font-size:11.8px;border-radius:9px;gap:5px}
+  .meform{display:grid;gap:6px}
+  .meform .inp{font-size:12.4px;padding:8px 10px}
+  .mebtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:2px}
+  .meoneline{font-size:11.8px;color:#4F7E60;word-break:break-all;margin:0 0 4px}
+
   /* ── footer ── */
   footer{
     text-align:center;color:var(--muted);font-size:12.5px;font-weight:300;
@@ -529,29 +555,11 @@
     </div>
     <div class="plist" id="plist"></div>
 
-    <div class="addbox">
-      <p class="addbox-title">＋ 링크 직접 추가</p>
-      <div class="addrow">
-        <select class="inp" id="addRole" aria-label="카테고리">
-          <option>아우터</option>
-          <option>상의</option>
-          <option>하의</option>
-          <option>가방</option>
-          <option>신발</option>
-        </select>
-        <input class="inp" id="addName" type="text" placeholder="상품명 (선택)">
-      </div>
-      <input class="inp" id="addUrl" type="url" placeholder="상품 URL 붙여넣기 (예: https://m.a-bly.com/goods/12345678)">
-      <div class="addbtns">
-        <button class="btn btn-primary btn-sm" id="addItemBtn">추가하기</button>
-      </div>
-    </div>
-
-    <div class="btn-row" style="justify-content:space-between;align-items:center">
+    <div class="btn-row" style="justify-content:space-between;align-items:center;margin-top:16px">
       <button class="btn btn-ghost" id="copyLookLinks">이 룩 링크 전체 복사</button>
-      <button class="btn-reset" id="resetLinks">기본값으로 초기화</button>
+      <button class="btn-reset" id="resetLinks">리혜 링크 전체 초기화</button>
     </div>
-    <p class="sheet-note">· 상품명·가격·링크 위에 마우스를 올리면 <b>수정</b>으로 바로 고칠 수 있어요 (추가·수정 내용은 이 브라우저에 자동 저장돼요)<br>· 표시 가격은 에이블리 <b>쿠폰적용가</b>라서 사는 시점에 따라 달라질 수 있어요<br>· 핸드폰에서는 <b>에이블리 앱</b>으로 열면 더 편해요</p>
+    <p class="sheet-note">· <b>리혜 링크</b>가 입력된 칸은 전체 복사 때 <b>리혜 링크가 우선</b>이에요<br>· 리혜 링크는 이 브라우저에 자동 저장돼서 새로고침해도 그대로 남아요<br>· 표시 가격은 에이블리 <b>쿠폰적용가</b>라서 사는 시점에 따라 달라질 수 있어요 · 핸드폰에서는 <b>에이블리 앱</b>으로 열면 더 편해요</p>
   </div>
 </div>
 
@@ -685,35 +693,43 @@
   /* ── 상품 링크 (에이블리) ── */
   var DEFAULT_LOOKS = [
     {
-      no: 1, title: '여리여리 끝판왕', sub: '크림 오프숄더 케이블 니트 + 브라운 스웨이드 미니스커트',
+      no: 1, title: '여리여리 끝판왕', sub: '크림 오프숄더 케이블 니트 + 브라운 스웨이드 미니스커트', noOuter: true,
       items: [
-        { role: '상의', brand: '메종스튜디오', name: '[폭닥포근🤍여리실루엣] 세아 루즈핏 오프숄더 꽈배기 니트 6color', color: '아이보리', price: '29,590원', url: 'https://m.a-bly.com/goods/77975621' },
-        { role: '하의', brand: '케이클럽', name: '[MADE] 슈어브 스웨이드 미니 스커트 (S-L/A라인)', color: '브라운', price: '19,690원', url: 'https://m.a-bly.com/goods/77003289' }
+        { role: '상의', brand: '블러핏', name: '[색감🥀] 르멘 연말룩 오프숄더 피셔맨 꽈배기 니트', color: '베이지', price: '25,110원', review: '63', url: 'https://m.a-bly.com/goods/56564820' },
+        { role: '하의', brand: '케이클럽', name: '[MADE] 슈어브 스웨이드 미니 스커트 (S-L/A라인)', color: '브라운', price: '19,690원', review: '46', url: 'https://m.a-bly.com/goods/77003289' },
+        { role: '가방', brand: '뮤틀리', name: '메이 미니 스웨이드 숄더백 (3color)', color: '브라운', price: '26,900원', review: '57', url: 'https://m.a-bly.com/goods/33048673' },
+        { role: '신발', brand: '오엔드', name: '스웨이드 주름 셔링 스퀘어 롱부츠 (2.5/4cm)', color: '베이지', price: '32,900원', review: '3,217', url: 'https://m.a-bly.com/goods/12012731' }
       ]
     },
     {
       no: 2, title: '실패 없는 국룰', sub: '그레이 싱글 롱코트 + 연청 와이드 데님',
       items: [
         { role: '아우터', brand: '메종스튜디오', name: '모노 시티 싱글 롱 코트 3color', color: '그레이', price: '56,370원', url: 'https://m.a-bly.com/goods/57217058' },
-        { role: '하의', brand: '먼데이오프', name: '노튼 오브젝트 와이드 데님 (3moment) light ver.', color: '연청', price: '37,790원', url: 'https://m.a-bly.com/goods/65209197' }
+        { role: '상의', brand: '나이니', name: '크래커 골지 베이직 라운드 민소매 나시 (12만장판매)', color: '아이보리', price: '10,120원', review: '2,256', url: 'https://m.a-bly.com/goods/20780409' },
+        { role: '하의', brand: '먼데이오프', name: '노튼 오브젝트 와이드 데님 (3moment) light ver.', color: '연청', price: '37,790원', review: '148', url: 'https://m.a-bly.com/goods/65209197' },
+        { role: '신발', brand: '바닐라슈', name: '테니 베이직 통굽 키높이 스니커즈 (8cm)', color: '화이트', price: '29,930원', review: '1,708', url: 'https://m.a-bly.com/goods/15660248' }
       ]
     },
     {
       no: 3, title: '한겨울 꾸안꾸', sub: '크림 숏패딩 + 블랙 부츠컷 레깅스',
       items: [
         { role: '아우터', brand: '피치모드', name: '코지엘 하이넥 스트링 오버핏 후드 눕시 글로시 숏 패딩 점퍼 (5color)', color: '아이보리', price: '24,140원', url: 'https://m.a-bly.com/goods/77268517' },
-        { role: '하의', brand: '소에즈', name: '하이웨스트 밴딩 부츠컷 플레어 스판 롱 레깅스 (2color)', color: '블랙', price: '23,500원', url: 'https://m.a-bly.com/goods/77858117' }
+        { role: '상의', brand: '히릿', name: '[후드의정석] 아방핏 투웨이 크롭 후드집업 3color', color: '그레이', price: '17,500원', review: '591', url: 'https://m.a-bly.com/goods/27272551' },
+        { role: '하의', brand: '소에즈', name: '하이웨스트 밴딩 부츠컷 플레어 스판 롱 레깅스 (2color)', color: '블랙', price: '23,500원', url: 'https://m.a-bly.com/goods/77858117' },
+        { role: '신발', brand: '오엔드', name: '스웨이드 플랫폼 울트라미니 통굽 숏 어그 부츠 (5.5cm)', color: '카멜', price: '24,900원', review: '128', url: 'https://m.a-bly.com/goods/57581755' },
+        { role: '가방', brand: '끌렌느', name: '[3color] 퀼팅 패딩 미니 구름백 숄더백', color: '블랙', price: '11,030원', review: '61', url: 'https://m.a-bly.com/goods/5412007' }
       ]
     },
     {
       no: 4, title: '무스탕 꾸안꾸', sub: '블랙 퍼카라 레더 무스탕 + 연청 부츠컷 데님',
       items: [
         { role: '아우터', brand: '핫텐', name: '벨아 양털카라 밍크퍼 레더 숏점퍼', color: '블랙', price: '34,860원', url: 'https://m.a-bly.com/goods/77539323' },
-        { role: '하의', brand: '워너비뮤즈', name: '인생데님 하이웨스트 워싱 세미 부츠컷 데님 팬츠', color: '연청', price: '34,630원', url: 'https://m.a-bly.com/goods/21341234' }
+        { role: '하의', brand: '워너비뮤즈', name: '인생데님 하이웨스트 워싱 세미 부츠컷 데님 팬츠', color: '연청', price: '34,630원', url: 'https://m.a-bly.com/goods/21341234' },
+        { role: '가방', brand: '엔도르시', name: '[특가/당일발송] 4color 체인 퀼팅 엠보 크로스 숄더백 EBA870', color: '블랙', price: '9,310원', review: '301', url: 'https://m.a-bly.com/goods/24926375' }
       ]
     },
     {
-      no: 5, title: '하이틴 러블리', sub: '오트밀 하프집업 니트 + 차콜 플리츠 미니스커트',
+      no: 5, title: '하이틴 러블리', sub: '오트밀 하프집업 니트 + 차콜 플리츠 미니스커트', noOuter: true,
       items: [
         { role: '상의', brand: '먼데이오프', name: '오트밀크 반집업 니트 4color (하이넥 카라·볼륨소매)', color: '아이보리', price: '24,940원', url: 'https://m.a-bly.com/goods/77042234' },
         { role: '하의', brand: '반셀', name: '베이직 A라인 플리츠 미니스커트 (3컬러)', color: '차콜', price: '16,050원', url: 'https://m.a-bly.com/goods/71361802' }
@@ -726,113 +742,113 @@
   var sheetSub = document.getElementById('sheetSub');
   var plist = document.getElementById('plist');
   var currentLook = 0;
-  var editing = -1;
 
-  /* ── 사용자가 직접 추가·수정한 링크는 localStorage에 저장 ── */
-  var STORE_KEY = 'lookbook-links-v1';
-  var ROLE_ORDER = ['아우터','상의','하의','가방','신발'];
+  /* ── 카테고리 고정 순서 · 리혜 링크는 localStorage에 영구 저장 ── */
+  var CATS = ['아우터','상의','하의','신발','가방'];
+  var STORE_KEY = 'lookbook-rihye-v1';
+
+  var looks = DEFAULT_LOOKS.map(function(l){
+    return { no: l.no, title: l.title, sub: l.sub, noOuter: !!l.noOuter, items: (l.items || []).map(function(it){ return normItem(it); }) };
+  });
+
+  var rihye = loadRihye();
+
+  function loadRihye(){
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }
+    catch(e){ return {}; }
+  }
+  function saveRihye(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(rihye)); }
+    catch(e){ toast('브라우저 저장이 막혀 있어요 · 시크릿 모드에서는 저장이 안 돼요'); }
+  }
+  function rihyeOf(lookIdx, role){
+    var bag = rihye[String(lookIdx)];
+    return (bag && bag[role] && bag[role].url) ? bag[role] : null;
+  }
+  function setRihye(lookIdx, role, val){
+    var k = String(lookIdx);
+    rihye[k] = rihye[k] || {};
+    if (val && val.url) rihye[k][role] = val;
+    else delete rihye[k][role];
+    if (!Object.keys(rihye[k]).length) delete rihye[k];
+    saveRihye();
+  }
+  function rirungOf(look, role){
+    for (var i = 0; i < look.items.length; i++){ if (look.items[i].role === role) return look.items[i]; }
+    return null;
+  }
 
   function normItem(it){
     return {
-      role: it && it.role ? it.role : '상의', brand: (it && it.brand) || '', name: (it && it.name) || '',
-      color: (it && it.color) || '', price: (it && it.price) || '', url: (it && it.url) || ''
+      role: (it && it.role) || '', brand: (it && it.brand) || '', name: (it && it.name) || '',
+      color: (it && it.color) || '', price: (it && it.price) || '', review: (it && it.review) || '', url: (it && it.url) || ''
     };
-  }
-
-  function cloneLooks(src){
-    return src.map(function(l){
-      return { no: l.no, title: l.title, sub: l.sub, items: (l.items || []).map(normItem) };
-    });
-  }
-
-  var looks = cloneLooks(DEFAULT_LOOKS);
-
-  (function restoreSaved(){
-    var raw = null;
-    try { raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch(e){ raw = null; }
-    if (!raw || !raw.itemsByLook || typeof raw.itemsByLook !== 'object') return;
-    Object.keys(raw.itemsByLook).forEach(function(k){
-      var i = parseInt(k, 10);
-      if (looks[i] && Array.isArray(raw.itemsByLook[k])) looks[i].items = raw.itemsByLook[k].map(normItem);
-    });
-  })();
-
-  function persist(){
-    var map = {};
-    looks.forEach(function(l, i){ map[i] = l.items; });
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, savedAt: new Date().toISOString(), itemsByLook: map })); }
-    catch(e){ toast('브라우저 저장이 막혀 있어요 · 시크릿 모드에서는 저장이 안 돼요'); }
   }
 
   function esc(s){
     return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  function roleOptions(sel){
-    return ROLE_ORDER.map(function(r){
-      var extra = (sel && ROLE_ORDER.indexOf(sel) === -1 && r === ROLE_ORDER[0]) ? '' : '';
-      return '<option' + (r === sel ? ' selected' : '') + '>' + r + '</option>' + extra;
-    }).join('');
+  function metaLine(it){
+    var bits = [];
+    if (it.price) bits.push('<b>' + esc(it.price) + '</b>');
+    if (it.color) bits.push(esc(it.color) + ' 옵션');
+    if (it.review) bits.push('리뷰 ' + esc(it.review) + '개');
+    return bits.join(' · ');
   }
 
-  function itemView(it, i){
-    var meta = '';
-    if (it.price) meta += '<b>' + esc(it.price) + '</b>';
-    if (it.color) meta += (meta ? ' · ' : '') + esc(it.color) + ' 옵션';
-    return '<div class="pitem">' +
-      '<span class="role">' + esc(it.role) + '</span>' +
-      (it.brand ? '<span class="pbrand">' + esc(it.brand) + '</span>' : '') +
-      '<p class="pname" data-edit="' + i + '">' + esc(it.name || it.url || '이름 없는 상품') + '</p>' +
-      (meta ? '<p class="pmeta" data-edit="' + i + '">' + meta + '</p>' : '') +
-      '<div class="pbtns">' +
-        '<a class="btn btn-primary" href="' + esc(it.url) + '" target="_blank" rel="noopener">에이블리에서 보기 ↗</a>' +
-        '<button class="btn btn-ghost" data-copy-url="' + esc(it.url) + '">링크 복사</button>' +
-      '</div>' +
-      '<div class="pmini">' +
-        '<button class="linkmini" data-edit="' + i + '">수정</button>' +
-        '<button class="linkmini danger" data-del="' + i + '">삭제</button>' +
-      '</div>' +
-    '</div>';
-  }
+  function catCard(look, idx, role){
+    var ai = rirungOf(look, role);
+    var me = rihyeOf(idx, role);
+    var h = '<section class="catcard" data-cat="' + esc(role) + '">';
+    h += '<div class="cathead"><span class="catname">' + esc(role) + '</span>';
+    if (me) h += '<span class="chip me">리혜 링크 우선</span>';
+    h += '</div>';
 
-  function itemEdit(it, i){
-    return '<div class="pitem editing" data-form="' + i + '">' +
-      '<div class="editgrid">' +
-        '<label>카테고리<select class="inp" data-f="role">' + roleOptions(it.role) + '</select></label>' +
-        '<label>가격<input class="inp" data-f="price" type="text" value="' + esc(it.price) + '" placeholder="예: 19,690원"></label>' +
-        '<label class="wide">상품명<input class="inp" data-f="name" type="text" value="' + esc(it.name) + '" placeholder="상품명"></label>' +
-        '<label class="wide">컬러<input class="inp" data-f="color" type="text" value="' + esc(it.color) + '" placeholder="예: 브라운"></label>' +
-        '<label class="wide">URL<input class="inp" data-f="url" type="url" value="' + esc(it.url) + '" placeholder="https://m.a-bly.com/goods/..."></label>' +
-      '</div>' +
-      '<div class="pbtns">' +
-        '<button class="btn btn-primary" data-save="' + i + '">저장</button>' +
-        '<button class="btn btn-ghost" data-cancel="' + i + '">취소</button>' +
-      '</div>' +
-    '</div>';
+    /* 리룽 링크 (AI가 찾아둔 기본 추천) */
+    h += '<div class="catrow"><span class="rowlabel ai">리룽 링크</span><div class="rowbody">';
+    if (ai) {
+      h += '<p class="ainame">' + (ai.brand ? esc(ai.brand) + ' ' : '') + esc(ai.name) + '</p>';
+      if (metaLine(ai)) h += '<p class="aimeta">' + metaLine(ai) + '</p>';
+      h += '<div class="arow-btns">' +
+             '<a class="btn btn-primary btn-xs" href="' + esc(ai.url) + '" target="_blank" rel="noopener">에이블리에서 보기 ↗</a>' +
+             '<button class="btn btn-ghost btn-xs" data-copy-url="' + esc(ai.url) + '">복사</button>' +
+           '</div>';
+    } else if (look.noOuter && role === '아우터') {
+      h += '<span class="pending">해당 없음 · 이 룩엔 아우터를 안 입었어요</span>';
+    } else {
+      h += '<span class="pending">내일 추가 예정 · 오늘은 여기까지만 찾았어요</span>';
+    }
+    h += '</div></div>';
+
+    /* 리혜 링크 (내가 직접 확정한 링크) */
+    h += '<div class="catrow"><span class="rowlabel me">리혜 링크</span><div class="rowbody">';
+    h += '<div class="meform">' +
+           '<input class="inp me-url" data-me-url="' + esc(role) + '" type="url" placeholder="상품 URL 붙여넣기 (https://…)" value="' + esc(me ? me.url : '') + '">' +
+           '<input class="inp me-memo" data-me-memo="' + esc(role) + '" type="text" placeholder="메모 / 상품명 (선택)" value="' + esc(me && me.memo ? me.memo : '') + '">' +
+           '<div class="mebtns">' +
+             '<button class="btn btn-primary btn-xs" data-me-save="' + esc(role) + '">저장</button>' +
+             (me ? '<a class="btn btn-ghost btn-xs" href="' + esc(me.url) + '" target="_blank" rel="noopener">열기 ↗</a>' +
+                   '<button class="linkmini danger" data-me-del="' + esc(role) + '">삭제</button>' : '') +
+           '</div>' +
+         '</div>';
+    h += '</div></div></section>';
+    return h;
   }
 
   function renderList(){
     var look = looks[currentLook];
     if (!look) { plist.innerHTML = ''; return; }
-    if (!look.items.length) {
-      plist.innerHTML = '<p class="empty">아직 링크가 없어요 · 아래 <b>＋ 링크 직접 추가</b>에서 넣어 주세요</p>';
-      return;
-    }
-    plist.innerHTML = look.items.map(function(it, i){
-      return (i === editing) ? itemEdit(it, i) : itemView(it, i);
-    }).join('');
+    plist.innerHTML = CATS.map(function(role){ return catCard(look, currentLook, role); }).join('');
   }
 
   function openLinks(idx){
     var look = looks[idx];
     if (!look) return;
     currentLook = idx;
-    editing = -1;
     sheetTitle.textContent = 'LOOK ' + look.no + ' · ' + look.title;
     sheetSub.textContent = look.sub;
     renderList();
-    document.getElementById('addUrl').value = '';
-    document.getElementById('addName').value = '';
     sheet.classList.add('on');
     sheet.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
@@ -863,95 +879,56 @@
 
     if (e.target.closest('#copyLookLinks')){
       var look = looks[currentLook];
-      if (!look || !look.items.length) { toast('복사할 링크가 없어요'); return; }
-      var text = look.items.map(function(it){
-        var head = (it.brand ? it.brand + ' ' : '') + (it.name || '');
-        var tail = [it.color, it.price].filter(Boolean).join(', ');
-        return '[' + it.role + '] ' + head + (tail ? ' (' + tail + ')' : '') + '\n' + it.url;
-      }).join('\n\n');
-      copyText(text, function(){ toast('LOOK ' + look.no + ' 링크 전체 복사 완료!'); });
+      if (!look) return;
+      var lines = [];
+      CATS.forEach(function(role){
+        var me = rihyeOf(currentLook, role);
+        if (me) {
+          lines.push('[' + role + '] ' + (me.memo || '내가 고른 상품') + ' (리혜 링크)\n' + me.url);
+          return;
+        }
+        var ai = rirungOf(look, role);
+        if (ai && ai.url) {
+          var bits = [ai.color, ai.price].filter(Boolean).join(', ');
+          lines.push('[' + role + '] ' + (ai.brand ? ai.brand + ' ' : '') + ai.name + (bits ? ' (' + bits + ')' : '') + '\n' + ai.url);
+        }
+      });
+      if (!lines.length) { toast('복사할 링크가 아직 없어요'); return; }
+      copyText(lines.join('\n\n'), function(){ toast('LOOK ' + look.no + ' 링크 전체 복사 완료! (리혜 링크 우선)'); });
       return;
     }
 
-    var editBtn = e.target.closest('[data-edit]');
-    if (editBtn){
-      editing = parseInt(editBtn.getAttribute('data-edit'), 10);
+    var meSave = e.target.closest('[data-me-save]');
+    if (meSave){
+      var role = meSave.getAttribute('data-me-save');
+      var card = meSave.closest('.catcard');
+      var urlEl = card.querySelector('[data-me-url]');
+      var memoEl = card.querySelector('[data-me-memo]');
+      var mUrl = (urlEl.value || '').trim();
+      if (!mUrl) { toast('리혜 링크 URL을 넣어 주세요'); urlEl.focus(); return; }
+      if (!/^https?:\/\//i.test(mUrl)) { toast('http:// 또는 https:// 로 시작하는 주소를 넣어 주세요'); urlEl.focus(); return; }
+      setRihye(currentLook, role, { url: mUrl, memo: (memoEl.value || '').trim() });
       renderList();
-      var formEl = plist.querySelector('.pitem.editing .inp');
-      if (formEl) formEl.focus();
+      toast(role + ' 리혜 링크를 저장했어요!');
       return;
     }
 
-    var cancelBtn = e.target.closest('[data-cancel]');
-    if (cancelBtn){
-      editing = -1;
+    var meDel = e.target.closest('[data-me-del]');
+    if (meDel){
+      var dRole = meDel.getAttribute('data-me-del');
+      if (!window.confirm(dRole + ' 리혜 링크를 지울까요?')) return;
+      setRihye(currentLook, dRole, null);
       renderList();
-      return;
-    }
-
-    var saveBtn = e.target.closest('[data-save]');
-    if (saveBtn){
-      var si = parseInt(saveBtn.getAttribute('data-save'), 10);
-      var form = saveBtn.closest('.pitem');
-      var read = function(f){ var el = form.querySelector('[data-f="' + f + '"]'); return el ? el.value.trim() : ''; };
-      var url = read('url');
-      if (!url) { toast('URL을 입력해 주세요'); return; }
-      var item = looks[currentLook].items[si] || normItem({});
-      item.role = read('role') || item.role;
-      item.brand = item.brand || '';
-      item.name = read('name');
-      item.color = read('color');
-      item.price = read('price');
-      item.url = url;
-      looks[currentLook].items[si] = item;
-      editing = -1;
-      persist();
-      renderList();
-      toast('수정한 링크를 저장했어요!');
-      return;
-    }
-
-    var delBtn = e.target.closest('[data-del]');
-    if (delBtn){
-      var di = parseInt(delBtn.getAttribute('data-del'), 10);
-      var target = looks[currentLook].items[di];
-      if (!target) return;
-      var label = target.name || target.url;
-      if (!window.confirm('이 링크를 삭제할까요?\n\n[' + target.role + '] ' + label)) return;
-      looks[currentLook].items.splice(di, 1);
-      editing = -1;
-      persist();
-      renderList();
-      toast('링크를 삭제했어요');
-      return;
-    }
-
-    if (e.target.closest('#addItemBtn')){
-      var addUrl = document.getElementById('addUrl');
-      var addName = document.getElementById('addName');
-      var addRole = document.getElementById('addRole');
-      var newUrl = addUrl.value.trim();
-      if (!newUrl) { toast('상품 URL을 붙여넣어 주세요'); addUrl.focus(); return; }
-      if (!/^https?:\/\//i.test(newUrl)) { toast('http:// 또는 https:// 로 시작하는 주소를 넣어 주세요'); addUrl.focus(); return; }
-      looks[currentLook].items.push(normItem({
-        role: addRole.value, name: addName.value.trim(), url: newUrl
-      }));
-      addUrl.value = '';
-      addName.value = '';
-      editing = -1;
-      persist();
-      renderList();
-      toast('링크를 추가했어요!');
+      toast(dRole + ' 리혜 링크를 지웠어요');
       return;
     }
 
     if (e.target.closest('#resetLinks')){
-      if (!window.confirm('직접 추가·수정한 링크를 모두 지우고 처음 추천 목록으로 돌아갈까요?')) return;
-      try { localStorage.removeItem(STORE_KEY); } catch(err){}
-      looks = cloneLooks(DEFAULT_LOOKS);
-      editing = -1;
+      if (!window.confirm('내가 넣은 리혜 링크를 모두 지울까요? (리룽 링크는 그대로 남아요)')) return;
+      rihye = {};
+      saveRihye();
       renderList();
-      toast('기본 추천 목록으로 되돌렸어요');
+      toast('리혜 링크를 모두 지웠어요');
       return;
     }
 
