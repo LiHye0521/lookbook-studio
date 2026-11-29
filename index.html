@@ -179,6 +179,40 @@
   .look-sub{font-size:13px;color:var(--muted);font-weight:300;margin:0 0 12px}
   .look-actions{display:flex;gap:8px;margin-top:auto}
   .look-actions .btn{flex:1;justify-content:center;padding:11px 12px;font-size:13px;border-radius:11px}
+  .btn-soft{background:#FFF7F9;color:var(--rose-deep);border:1px solid #F2D5DD;box-shadow:var(--shadow-soft)}
+  .btn-soft:hover{border-color:var(--rose);background:#FDEFF2}
+
+  /* ── 상품 링크 시트 ── */
+  .sheet{
+    position:fixed;inset:0;display:none;place-items:center;z-index:115;padding:20px;
+    background:rgba(48,36,32,.55);backdrop-filter:blur(4px);
+  }
+  .sheet.on{display:grid}
+  .sheet-card{
+    width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--card);
+    border:1px solid var(--line);border-radius:22px;padding:24px 22px 22px;
+    box-shadow:0 26px 60px rgba(0,0,0,.32);animation:fade .26s ease;
+  }
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .sheet-head h3{font-family:"Gowun Batang",serif;font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .sheet-sub{font-size:13px;color:var(--muted);margin:4px 0 0}
+  .sheet-x{
+    flex:0 0 auto;appearance:none;border:none;background:#F7EAE4;color:var(--ink-soft);
+    width:32px;height:32px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;
+  }
+  .sheet-x:hover{background:#F1DBD2}
+  .plist{display:grid;gap:10px;margin:18px 0 0}
+  .pitem{border:1px solid #F2E1D9;background:#FDF7F4;border-radius:14px;padding:13px 15px 14px}
+  .pitem .role{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#fff;
+    background:var(--rose);border-radius:6px;padding:2px 8px;margin-bottom:8px;
+  }
+  .pitem .pname{font-size:13.6px;font-weight:600;line-height:1.5;color:var(--ink);margin:0 0 4px}
+  .pitem .pmeta{font-size:12.5px;color:var(--muted);margin:0 0 11px}
+  .pitem .pmeta b{color:var(--rose-deep);font-weight:700}
+  .pbtns{display:flex;gap:8px}
+  .pbtns .btn{flex:1;justify-content:center;padding:9px 10px;font-size:12.5px;border-radius:10px}
+  .sheet-note{font-size:11.8px;color:var(--muted);line-height:1.65;margin:14px 0 0}
 
   /* ── footer ── */
   footer{
@@ -319,7 +353,7 @@
   <section class="panel" id="panel-look" role="tabpanel" aria-labelledby="tab-look">
 
     <div class="toolbar">
-      <span class="meta"><b>LOOK 1–5</b> · PNG 원본 941 × 1672</span>
+      <span class="meta"><b>LOOK 1–5</b> · PNG 원본 941 × 1672<br><span style="font-size:12px">카드의 <b>상품 링크</b>를 누르면 에이블리 유사 상품이 떠요</span></span>
       <button class="btn btn-primary" id="downloadAll">전체 사진 다운로드</button>
     </div>
 
@@ -332,6 +366,7 @@
           <div class="look-actions">
             <a class="btn btn-primary" href="images/look-01.png" download="look-01.png">다운로드</a>
             <button class="btn btn-ghost" data-copy-line="0">자막 복사</button>
+            <button class="btn btn-soft" data-links="0">상품 링크</button>
           </div>
         </div>
       </article>
@@ -344,6 +379,7 @@
           <div class="look-actions">
             <a class="btn btn-primary" href="images/look-02.png" download="look-02.png">다운로드</a>
             <button class="btn btn-ghost" data-copy-line="1">자막 복사</button>
+            <button class="btn btn-soft" data-links="1">상품 링크</button>
           </div>
         </div>
       </article>
@@ -356,6 +392,7 @@
           <div class="look-actions">
             <a class="btn btn-primary" href="images/look-03.png" download="look-03.png">다운로드</a>
             <button class="btn btn-ghost" data-copy-line="2">자막 복사</button>
+            <button class="btn btn-soft" data-links="2">상품 링크</button>
           </div>
         </div>
       </article>
@@ -368,6 +405,7 @@
           <div class="look-actions">
             <a class="btn btn-primary" href="images/look-04.png" download="look-04.png">다운로드</a>
             <button class="btn btn-ghost" data-copy-line="3">자막 복사</button>
+            <button class="btn btn-soft" data-links="3">상품 링크</button>
           </div>
         </div>
       </article>
@@ -380,6 +418,7 @@
           <div class="look-actions">
             <a class="btn btn-primary" href="images/look-05.png" download="look-05.png">다운로드</a>
             <button class="btn btn-ghost" data-copy-line="4">자막 복사</button>
+            <button class="btn btn-soft" data-links="4">상품 링크</button>
           </div>
         </div>
       </article>
@@ -395,6 +434,24 @@
 
 <div class="toast" id="toast">복사 완료!</div>
 <div class="lb" id="lightbox"><img alt="확대 이미지"></div>
+
+<!-- ══════════ 상품 링크 시트 ══════════ -->
+<div class="sheet" id="linkSheet" aria-hidden="true">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div>
+        <h3 id="sheetTitle">LOOK 1</h3>
+        <p class="sheet-sub" id="sheetSub"></p>
+      </div>
+      <button class="sheet-x" id="sheetClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="plist" id="plist"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="copyLookLinks">이 룩 링크 전체 복사</button>
+    </div>
+    <p class="sheet-note">· 표시 가격은 에이블리 <b>쿠폰적용가</b>라서 사는 시점에 따라 달라질 수 있어요<br>· 핸드폰에서는 <b>에이블리 앱</b>으로 열면 더 편해요</p>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -521,6 +578,118 @@
       });
       return;
     }
+  });
+
+  /* ── 상품 링크 (에이블리) ── */
+  var looks = [
+    {
+      no: 1, title: '여리여리 끝판왕', sub: '크림 오프숄더 케이블 니트 + 브라운 스웨이드 미니스커트',
+      items: [
+        { role: '상의', brand: '메종스튜디오', name: '[폭닥포근🤍여리실루엣] 세아 루즈핏 오프숄더 꽈배기 니트 6color', color: '아이보리', price: '29,590원', url: 'https://m.a-bly.com/goods/77975621' },
+        { role: '하의', brand: '케이클럽', name: '[MADE] 슈어브 스웨이드 미니 스커트 (S-L/A라인)', color: '브라운', price: '19,690원', url: 'https://m.a-bly.com/goods/77003289' }
+      ]
+    },
+    {
+      no: 2, title: '실패 없는 국룰', sub: '차콜 싱글 롱코트 + 연청 와이드 데님',
+      items: [
+        { role: '아우터', brand: '메종스튜디오', name: '모노 시티 싱글 롱 코트 3color', color: '그레이(차콜톤)', price: '56,370원', url: 'https://m.a-bly.com/goods/57217058' },
+        { role: '하의', brand: '먼데이오프', name: '노튼 오브젝트 와이드 데님 (3moment) light ver.', color: '연청', price: '37,790원', url: 'https://m.a-bly.com/goods/65209197' }
+      ]
+    },
+    {
+      no: 3, title: '한겨울 꾸안꾸', sub: '크림 숏패딩 + 블랙 부츠컷 레깅스',
+      items: [
+        { role: '아우터', brand: '피치모드', name: '코지엘 하이넥 스트링 오버핏 후드 눕시 글로시 숏 패딩 점퍼 (5color)', color: '아이보리', price: '24,140원', url: 'https://m.a-bly.com/goods/77268517' },
+        { role: '하의', brand: '소에즈', name: '하이웨스트 밴딩 부츠컷 플레어 스판 롱 레깅스 (2color)', color: '블랙', price: '23,500원', url: 'https://m.a-bly.com/goods/77858117' }
+      ]
+    },
+    {
+      no: 4, title: '무스탕 꾸안꾸', sub: '블랙 퍼카라 레더 무스탕 + 연청 부츠컷 데님',
+      items: [
+        { role: '아우터', brand: '핫텐', name: '벨아 양털카라 밍크퍼 레더 숏점퍼', color: '블랙', price: '34,860원', url: 'https://m.a-bly.com/goods/77539323' },
+        { role: '하의', brand: '워너비뮤즈', name: '인생데님 하이웨스트 워싱 세미 부츠컷 데님 팬츠', color: '연청', price: '34,630원', url: 'https://m.a-bly.com/goods/21341234' }
+      ]
+    },
+    {
+      no: 5, title: '하이틴 러블리', sub: '오트밀 하프집업 니트 + 차콜 플리츠 미니스커트',
+      items: [
+        { role: '상의', brand: '먼데이오프', name: '오트밀크 반집업 니트 4color (하이넥 카라·볼륨소매)', color: '아이보리', price: '24,940원', url: 'https://m.a-bly.com/goods/77042234' },
+        { role: '하의', brand: '반셀', name: '베이직 A라인 플리츠 미니스커트 (3컬러)', color: '차콜', price: '16,050원', url: 'https://m.a-bly.com/goods/71361802' }
+      ]
+    }
+  ];
+
+  var sheet = document.getElementById('linkSheet');
+  var sheetTitle = document.getElementById('sheetTitle');
+  var sheetSub = document.getElementById('sheetSub');
+  var plist = document.getElementById('plist');
+  var currentLook = 0;
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function openLinks(idx){
+    var look = looks[idx];
+    if (!look) return;
+    currentLook = idx;
+    sheetTitle.textContent = 'LOOK ' + look.no + ' · ' + look.title;
+    sheetSub.textContent = look.sub;
+    plist.innerHTML = look.items.map(function(it){
+      return '<div class="pitem">' +
+        '<span class="role">' + esc(it.role) + '</span>' +
+        '<p class="pname">' + esc(it.brand) + ' ' + esc(it.name) + '</p>' +
+        '<p class="pmeta"><b>' + esc(it.price) + '</b> · ' + esc(it.color) + ' 옵션</p>' +
+        '<div class="pbtns">' +
+          '<a class="btn btn-primary" href="' + esc(it.url) + '" target="_blank" rel="noopener">에이블리에서 보기 ↗</a>' +
+          '<button class="btn btn-ghost" data-copy-url="' + esc(it.url) + '">링크 복사</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    sheet.classList.add('on');
+    sheet.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('sheetClose').focus();
+  }
+
+  function closeLinks(){
+    sheet.classList.remove('on');
+    sheet.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', function(e){
+    var openBtn = e.target.closest('[data-links]');
+    if (openBtn){
+      openLinks(parseInt(openBtn.getAttribute('data-links'), 10));
+      return;
+    }
+
+    var copyUrlBtn = e.target.closest('[data-copy-url]');
+    if (copyUrlBtn){
+      copyText(copyUrlBtn.getAttribute('data-copy-url'), function(){
+        flash(copyUrlBtn, '복사 완료!');
+        toast('상품 링크 복사 완료!');
+      });
+      return;
+    }
+
+    if (e.target.closest('#copyLookLinks')){
+      var look = looks[currentLook];
+      var text = look.items.map(function(it){
+        return it.brand + ' ' + it.name + ' (' + it.color + ', ' + it.price + ')\n' + it.url;
+      }).join('\n\n');
+      copyText(text, function(){ toast('LOOK ' + look.no + ' 링크 전체 복사 완료!'); });
+      return;
+    }
+
+    if (e.target.closest('#sheetClose') || e.target === sheet){
+      closeLinks();
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && sheet.classList.contains('on')) closeLinks();
   });
 
   /* ── 이미지 확대 ── */
