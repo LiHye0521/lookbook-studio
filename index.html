@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>겨울 꾸안꾸 룩북 · 사진 다운로드 & 프롬프트</title>
+<meta name="description" content="겨울 핀터레스트 꾸안꾸 룩북 5벌 — 원본 사진 다운로드와 Google Flow 프롬프트 복사">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF4F0;
+    --bg-deep:#F5E4DC;
+    --card:#FFFCFA;
+    --ink:#3F302B;
+    --ink-soft:#6F5B55;
+    --muted:#9B8578;
+    --rose:#C4808F;
+    --rose-deep:#A65C6E;
+    --rose-pale:#F3DDDA;
+    --gold:#C9AC85;
+    --line:#EFDCD3;
+    --shadow:0 10px 30px rgba(150,105,95,.10);
+    --shadow-soft:0 4px 14px rgba(150,105,95,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 520px at 12% -8%, #FDEDE6 0%, rgba(253,237,230,0) 62%),
+      radial-gradient(900px 480px at 92% 4%, #F7E7EF 0%, rgba(247,231,239,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px 90px}
+
+  /* ── header ── */
+  header{padding:64px 0 26px;text-align:center}
+  .eyebrow{
+    display:inline-block;font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--rose-deep);font-weight:600;margin-bottom:14px;
+  }
+  h1{
+    font-family:"Gowun Batang","Apple SD Gothic Neo",serif;
+    font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.28;
+    margin:0 0 12px;letter-spacing:-.01em;
+  }
+  h1 em{font-style:normal;color:var(--rose-deep)}
+  .lede{margin:0 auto;max-width:560px;color:var(--ink-soft);font-size:15px;font-weight:300}
+  .rule{width:46px;height:1px;background:var(--gold);margin:22px auto 0;opacity:.7}
+
+  /* ── tabs ── */
+  .tabbar{
+    position:sticky;top:0;z-index:40;
+    display:flex;justify-content:center;gap:6px;
+    padding:14px 0 12px;margin-bottom:26px;
+    background:#FBF4F0;
+    box-shadow:0 10px 18px -16px rgba(150,105,95,.5);
+  }
+  .tab{
+    appearance:none;border:1px solid var(--line);background:rgba(255,252,250,.85);
+    color:var(--ink-soft);font-family:inherit;font-size:14.5px;font-weight:500;
+    padding:11px 22px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:all .22s ease;box-shadow:var(--shadow-soft);
+  }
+  .tab:hover{border-color:var(--rose);color:var(--rose-deep);transform:translateY(-1px)}
+  .tab[aria-selected="true"]{
+    background:linear-gradient(135deg,var(--rose) 0%,var(--rose-deep) 100%);
+    border-color:transparent;color:#fff;font-weight:600;
+    box-shadow:0 8px 22px rgba(166,92,110,.28);
+  }
+  .tab .dot{font-size:14px;line-height:1}
+  .panel{display:none;animation:fade .32s ease}
+  .panel.is-on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ── generic card ── */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:26px 26px 24px;box-shadow:var(--shadow);margin-bottom:18px;
+  }
+  .card-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .card-head h2{
+    font-family:"Gowun Batang",serif;font-size:19px;font-weight:700;margin:0;letter-spacing:-.01em;
+  }
+  .badge{
+    font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--rose-deep);
+    background:var(--rose-pale);border-radius:999px;padding:3px 9px;
+  }
+  .hint{color:var(--muted);font-size:13px;font-weight:300;margin:0 0 16px}
+
+  /* ── prompt block ── */
+  .code{
+    position:relative;background:#FCF5F1;border:1px solid #F0DED5;border-radius:14px;
+    padding:18px 18px 16px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    font-size:13.5px;line-height:1.75;color:#4C3B35;white-space:pre-wrap;word-break:break-word;
+  }
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{
+    appearance:none;border:none;font-family:inherit;font-size:14px;font-weight:600;
+    padding:12px 20px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;
+    gap:8px;transition:all .2s ease;text-decoration:none;line-height:1.2;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--rose) 0%,var(--rose-deep) 100%);
+    color:#fff;box-shadow:0 8px 20px rgba(166,92,110,.24);
+  }
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 11px 26px rgba(166,92,110,.32)}
+  .btn-ghost{background:#fff;color:var(--rose-deep);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+  .btn-ghost:hover{border-color:var(--rose);background:#FDF4F1}
+  .btn.done{background:linear-gradient(135deg,#7FA98C 0%,#5F8F70 100%);color:#fff;border-color:transparent}
+  .btn:active{transform:scale(.985)}
+
+  /* ── steps ── */
+  .steps{list-style:none;counter-reset:s;padding:0;margin:18px 0 0;display:grid;gap:9px}
+  .steps li{
+    counter-increment:s;position:relative;padding-left:32px;font-size:13.8px;color:var(--ink-soft);
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;
+    background:var(--rose-pale);color:var(--rose-deep);font-size:11.5px;font-weight:700;
+    display:grid;place-items:center;
+  }
+  .steps b{color:var(--ink);font-weight:600}
+
+  /* ── line rows (자막) ── */
+  .lines{display:grid;gap:9px;margin:0}
+  .line{
+    display:flex;align-items:center;gap:12px;background:#FDF7F4;border:1px solid #F2E1D9;
+    border-radius:12px;padding:11px 12px 11px 16px;transition:border-color .2s ease,background .2s ease;
+  }
+  .line:hover{border-color:#E5C6BC;background:#FFF9F6}
+  .line .k{
+    flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--rose-deep);
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px;
+  }
+  .line .txt{flex:1 1 auto;font-size:14px;color:var(--ink);line-height:1.5;word-break:keep-all}
+  .copy-mini{
+    flex:0 0 auto;appearance:none;background:#fff;border:1px solid var(--line);color:var(--rose-deep);
+    font-family:inherit;font-size:12px;font-weight:600;border-radius:9px;padding:7px 11px;cursor:pointer;
+    transition:all .2s ease;
+  }
+  .copy-mini:hover{border-color:var(--rose);background:#FDF1EE}
+  .copy-mini.done{background:#EFF6F1;border-color:#B9D3C2;color:#4F7E60}
+
+  /* ── gallery ── */
+  .toolbar{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    margin-bottom:20px;padding:16px 20px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;box-shadow:var(--shadow-soft);
+  }
+  .toolbar .meta{font-size:13px;color:var(--muted);font-weight:300}
+  .toolbar .meta b{color:var(--ink-soft);font-weight:600}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:22px}
+  .look{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .look:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(150,105,95,.16)}
+  .shot{position:relative;background:#F3E7E1;cursor:zoom-in}
+  .shot img{display:block;width:100%;aspect-ratio:941/1672;object-fit:cover}
+  .no{
+    position:absolute;left:12px;top:12px;background:rgba(63,48,43,.72);color:#fff;
+    font-size:11px;font-weight:700;letter-spacing:.14em;padding:5px 10px;border-radius:999px;
+    backdrop-filter:blur(4px);
+  }
+  .look-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .look-title{font-family:"Gowun Batang",serif;font-size:17px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .look-sub{font-size:13px;color:var(--muted);font-weight:300;margin:0 0 12px}
+  .look-actions{display:flex;gap:8px;margin-top:auto}
+  .look-actions .btn{flex:1;justify-content:center;padding:11px 12px;font-size:13px;border-radius:11px}
+
+  /* ── footer ── */
+  footer{
+    text-align:center;color:var(--muted);font-size:12.5px;font-weight:300;
+    padding:44px 0 0;margin-top:34px;border-top:1px solid var(--line);
+  }
+  footer .sig{font-family:"Gowun Batang",serif;color:var(--ink-soft);font-size:13.5px;letter-spacing:.02em}
+
+  /* ── toast ── */
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,24px);
+    background:rgba(63,48,43,.94);color:#fff;font-size:13.5px;font-weight:500;
+    padding:12px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.22);
+    opacity:0;pointer-events:none;transition:all .28s ease;z-index:120;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ── lightbox ── */
+  .lb{
+    position:fixed;inset:0;background:rgba(48,36,32,.9);display:none;place-items:center;
+    z-index:110;padding:24px;backdrop-filter:blur(6px);cursor:zoom-out;
+  }
+  .lb.on{display:grid}
+  .lb img{max-width:min(92vw,560px);max-height:90vh;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+
+  @media (max-width:640px){
+    header{padding:44px 0 18px}
+    .card{padding:20px 18px}
+    .wrap{padding:0 16px 70px}
+    .grid{grid-template-columns:1fr 1fr;gap:14px}
+    .look-body{padding:13px 13px 14px}
+    .look-title{font-size:15px}
+    .look-sub{font-size:11.5px}
+    .look-actions{flex-direction:column}
+    .look-actions .btn{font-size:12px;padding:9px 8px}
+    .tab{padding:10px 16px;font-size:13.5px}
+    .line{flex-wrap:wrap}
+  }
+  @media (max-width:400px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">Winter Lookbook</span>
+    <h1>겨울 <em>꾸안꾸</em> 룩북</h1>
+    <p class="lede">핀터레스트 무드로 고른 5벌 · 원본 사진은 바로 다운로드, Google Flow 프롬프트는 한 번에 복사</p>
+    <div class="rule"></div>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="카테고리">
+    <button class="tab" id="tab-prompt" role="tab" aria-selected="true" aria-controls="panel-prompt">
+      <span class="dot">🎬</span> 프롬프트
+    </button>
+    <button class="tab" id="tab-look" role="tab" aria-selected="false" aria-controls="panel-look">
+      <span class="dot">👗</span> 룩북 사진
+    </button>
+  </nav>
+
+  <!-- ══════════ 프롬프트 칸 ══════════ -->
+  <section class="panel is-on" id="panel-prompt" role="tabpanel" aria-labelledby="tab-prompt">
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Google Flow 전용 프롬프트</h2>
+        <span class="badge">복붙용</span>
+      </div>
+      <p class="hint">룩북 사진을 영상으로 움직일 때 그대로 붙여 넣으면 돼요 · 배경음은 릴스에서 따로 얹도록 <b>no music</b> 포함</p>
+      <div class="code" id="flowPrompt">Static camera. The Korean woman gently shifts her weight, subtly turns her head with a soft natural smile, and her hair moves slightly. Maintain exact facial features, body proportions, and outfit. Realistic Korean fashion studio video, smooth natural motion, quiet studio ambience, no music.</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-copy="#flowPrompt">프롬프트 복사하기</button>
+      </div>
+      <ol class="steps">
+        <li>프롬프트 창에서 모델명 클릭 → <b>Video</b> → <b>Frames</b> 선택</li>
+        <li><b>+ Add start frame</b> 에 내려받은 룩북 사진 넣기</li>
+        <li>비율 <b>9:16</b>, 길이 <b>4초</b>로 설정</li>
+        <li>위 프롬프트 붙여 넣고 <b>Generate</b></li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>릴스 인트로 자막</h2>
+        <span class="badge">첫 화면</span>
+      </div>
+      <p class="hint">영상 맨 앞에 띄우는 문구예요</p>
+      <div class="lines">
+        <div class="line">
+          <span class="k">INTRO</span>
+          <span class="txt" id="introLine">여자들이 겨울에 제일 많이 저장하는 핀터레스트 꾸안꾸 룩북 5 ❄️</span>
+          <button class="copy-mini" data-copy="#introLine">복사</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>LOOK 자막 5줄</h2>
+        <span class="badge">컷별 자막</span>
+      </div>
+      <p class="hint">각 컷에 맞춰 한 줄씩 · 눌러서 하나씩 복사하거나 전체 복사</p>
+      <div class="lines" id="subtitleList">
+        <div class="line"><span class="k">LOOK 1</span><span class="txt">여리여리 끝판왕 · 오프숄더 니트 + 스웨이드 부츠</span><button class="copy-mini" data-copy-line>복사</button></div>
+        <div class="line"><span class="k">LOOK 2</span><span class="txt">실패 없는 국룰 · 차콜 롱코트 + 연청 와이드 데님</span><button class="copy-mini" data-copy-line>복사</button></div>
+        <div class="line"><span class="k">LOOK 3</span><span class="txt">한겨울 꾸안꾸 · 크림 숏패딩 + 플레어 레깅스 + 어그</span><button class="copy-mini" data-copy-line>복사</button></div>
+        <div class="line"><span class="k">LOOK 4</span><span class="txt">무스탕 꾸안꾸 · 블랙 무스탕 + 화이트 나시 + 연청 부츠컷</span><button class="copy-mini" data-copy-line>복사</button></div>
+        <div class="line"><span class="k">LOOK 5</span><span class="txt">하이틴 러블리 · 오트밀 하프집업 + 플리츠 + 니삭스</span><button class="copy-mini" data-copy-line>복사</button></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="copyAllSubtitles">자막 5줄 전체 복사</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>캡션 팁</h2>
+        <span class="badge">저장 · 댓글</span>
+      </div>
+      <p class="hint">캡션에 한 줄만 넣어도 저장수와 댓글수가 올라가요</p>
+      <div class="lines">
+        <div class="line">
+          <span class="k">TIP 1</span>
+          <span class="txt" id="tip1">몇 번 룩이 제일 취향이세요? 🤍</span>
+          <button class="copy-mini" data-copy="#tip1">복사</button>
+        </div>
+        <div class="line">
+          <span class="k">TIP 2</span>
+          <span class="txt" id="tip2">코디 정보 궁금한 번호 댓글 남기면 보내드릴게요!</span>
+          <button class="copy-mini" data-copy="#tip2">복사</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════ 룩북 사진 칸 ══════════ -->
+  <section class="panel" id="panel-look" role="tabpanel" aria-labelledby="tab-look">
+
+    <div class="toolbar">
+      <span class="meta"><b>LOOK 1–5</b> · PNG 원본 941 × 1672</span>
+      <button class="btn btn-primary" id="downloadAll">전체 사진 다운로드</button>
+    </div>
+
+    <div class="grid" id="gallery">
+      <article class="look">
+        <div class="shot"><span class="no">LOOK 1</span><img src="images/look-01.png" alt="LOOK 1 여리여리 끝판왕" loading="lazy"></div>
+        <div class="look-body">
+          <h3 class="look-title">여리여리 끝판왕</h3>
+          <p class="look-sub">오프숄더 니트 + 스웨이드 부츠</p>
+          <div class="look-actions">
+            <a class="btn btn-primary" href="images/look-01.png" download="look-01.png">다운로드</a>
+            <button class="btn btn-ghost" data-copy-line="0">자막 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="look">
+        <div class="shot"><span class="no">LOOK 2</span><img src="images/look-02.png" alt="LOOK 2 실패 없는 국룰" loading="lazy"></div>
+        <div class="look-body">
+          <h3 class="look-title">실패 없는 국룰</h3>
+          <p class="look-sub">차콜 롱코트 + 연청 와이드 데님</p>
+          <div class="look-actions">
+            <a class="btn btn-primary" href="images/look-02.png" download="look-02.png">다운로드</a>
+            <button class="btn btn-ghost" data-copy-line="1">자막 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="look">
+        <div class="shot"><span class="no">LOOK 3</span><img src="images/look-03.png" alt="LOOK 3 한겨울 꾸안꾸" loading="lazy"></div>
+        <div class="look-body">
+          <h3 class="look-title">한겨울 꾸안꾸</h3>
+          <p class="look-sub">크림 숏패딩 + 플레어 레깅스 + 어그</p>
+          <div class="look-actions">
+            <a class="btn btn-primary" href="images/look-03.png" download="look-03.png">다운로드</a>
+            <button class="btn btn-ghost" data-copy-line="2">자막 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="look">
+        <div class="shot"><span class="no">LOOK 4</span><img src="images/look-04.png" alt="LOOK 4 무스탕 꾸안꾸" loading="lazy"></div>
+        <div class="look-body">
+          <h3 class="look-title">무스탕 꾸안꾸</h3>
+          <p class="look-sub">블랙 무스탕 + 화이트 나시 + 연청 부츠컷</p>
+          <div class="look-actions">
+            <a class="btn btn-primary" href="images/look-04.png" download="look-04.png">다운로드</a>
+            <button class="btn btn-ghost" data-copy-line="3">자막 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="look">
+        <div class="shot"><span class="no">LOOK 5</span><img src="images/look-05.png" alt="LOOK 5 하이틴 러블리" loading="lazy"></div>
+        <div class="look-body">
+          <h3 class="look-title">하이틴 러블리</h3>
+          <p class="look-sub">오트밀 하프집업 + 플리츠 + 니삭스</p>
+          <div class="look-actions">
+            <a class="btn btn-primary" href="images/look-05.png" download="look-05.png">다운로드</a>
+            <button class="btn btn-ghost" data-copy-line="4">자막 복사</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+  </section>
+
+  <footer>
+    <div class="sig">Winter Pinterest Lookbook · LOOK 1–5</div>
+    <p>사진을 누르면 크게 볼 수 있어요 · 저장한 원본은 AI 영상 툴의 start frame으로 사용</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast">복사 완료!</div>
+<div class="lb" id="lightbox"><img alt="확대 이미지"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── 탭 ── */
+  var tabs = [document.getElementById('tab-prompt'), document.getElementById('tab-look')];
+  var panels = {'tab-prompt':'panel-prompt', 'tab-look':'panel-look'};
+
+  function showTab(id, push){
+    tabs.forEach(function(t){
+      var on = (t.id === id);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(panels[t.id]).classList.toggle('is-on', on);
+    });
+    if (push && history.replaceState) {
+      history.replaceState(null, '', id === 'tab-look' ? '#looks' : '#prompt');
+    }
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ showTab(t.id, true); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        showTab(t.id === 'tab-prompt' ? 'tab-look' : 'tab-prompt', true);
+        document.getElementById(t.id === 'tab-prompt' ? 'tab-look' : 'tab-prompt').focus();
+      }
+    });
+  });
+  if (location.hash === '#looks') showTab('tab-look', false);
+
+  /* ── 토스트 ── */
+  var toastEl = document.getElementById('toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg || '복사 완료!';
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1800);
+  }
+
+  /* ── 복사 ── */
+  function copyText(text, onDone){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { onDone(); } else { toast('복사가 안 됐어요 · 문구를 직접 선택해 주세요'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function flash(btn, label){
+    var original = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', original);
+    btn.textContent = label;
+    btn.classList.add('done');
+    setTimeout(function(){
+      btn.textContent = original;
+      btn.classList.remove('done');
+    }, 1600);
+  }
+
+  /* 자막 문구 (순서 = LOOK 1~5) */
+  var subtitles = [
+    '여리여리 끝판왕 · 오프숄더 니트 + 스웨이드 부츠',
+    '실패 없는 국룰 · 차콜 롱코트 + 연청 와이드 데님',
+    '한겨울 꾸안꾸 · 크림 숏패딩 + 플레어 레깅스 + 어그',
+    '무스탕 꾸안꾸 · 블랙 무스탕 + 화이트 나시 + 연청 부츠컷',
+    '하이틴 러블리 · 오트밀 하프집업 + 플리츠 + 니삭스'
+  ];
+
+  /* 복사 버튼 (요소 참조) */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-copy]');
+    if (btn){
+      var el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      copyText(el.textContent.trim(), function(){ flash(btn, '복사 완료!'); toast('복사 완료!'); });
+      return;
+    }
+
+    var lineBtn = e.target.closest('[data-copy-line]');
+    if (lineBtn){
+      var idxAttr = lineBtn.getAttribute('data-copy-line');
+      var text;
+      if (idxAttr !== null && idxAttr !== ''){
+        text = subtitles[parseInt(idxAttr, 10)];
+      } else {
+        text = lineBtn.parentElement.querySelector('.txt').textContent.trim();
+      }
+      copyText(text, function(){ flash(lineBtn, lineBtn.classList.contains('copy-mini') ? '완료' : '복사됨'); toast('복사 완료!'); });
+      return;
+    }
+
+    if (e.target.closest('#copyAllSubtitles')){
+      var all = subtitles.map(function(s, i){ return 'LOOK ' + (i+1) + ' ' + s; }).join('\n');
+      copyText(all, function(){ flash(e.target.closest('#copyAllSubtitles'), '복사 완료!'); toast('자막 5줄 복사 완료!'); });
+      return;
+    }
+
+    if (e.target.closest('#downloadAll')){
+      var links = Array.prototype.slice.call(document.querySelectorAll('#gallery a[download]'));
+      if (!links.length) return;
+      toast(links.length + '장 다운로드를 시작해요 · 잠시만요!');
+      links.forEach(function(a, i){
+        setTimeout(function(){
+          var tmp = document.createElement('a');
+          tmp.href = a.getAttribute('href');
+          tmp.download = a.getAttribute('download');
+          document.body.appendChild(tmp);
+          tmp.click();
+          document.body.removeChild(tmp);
+        }, i * 700);
+      });
+      return;
+    }
+  });
+
+  /* ── 이미지 확대 ── */
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(function(shot){
+    shot.addEventListener('click', function(){
+      var img = shot.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || '확대 이미지';
+      lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click', function(){ lb.classList.remove('on'); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') lb.classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>
